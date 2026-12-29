@@ -9,9 +9,11 @@
       --bg: #f4f6fa; --card: #fff; --text: #0f172a; --muted: #64748b;
       --primary: #1d4ed8; --primary-soft: #eff6ff; --ok: #15803d; --ok-bg: #f0fdf4;
       --bad: #b91c1c; --bad-bg: #fef2f2; --border: #dbe3ee;
+      --q-size: 18px; --opt-size: 16px; --q-align: left; --opt-align: left;
+      --q-weight: 600; --font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    body { margin: 0; font-family: var(--font-family); background: var(--bg); color: var(--text); line-height: 1.5; }
     header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 16px; }
     .wrap { max-width: 980px; margin: 0 auto; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
@@ -24,16 +26,77 @@
     button.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
     input, textarea, select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff; }
     main { padding: 18px 16px 84px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
     .pill { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; font-weight: 600; }
     .pill.live { background: #dcfce7; color: #166534; }
     .pill.err { background: #fee2e2; color: #991b1b; }
-    .opt { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+
+    .q-text {
+      font-size: var(--q-size);
+      font-weight: var(--q-weight);
+      text-align: var(--q-align);
+      margin-bottom: 14px;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .opts-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .opts-wrap.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 680px) {
+      .opts-wrap.cols-2 { grid-template-columns: 1fr; }
+    }
+    .opt {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: flex-start;
+      text-align: var(--opt-align);
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .opt input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      margin: 2px 0 0 0;
+      flex: 0 0 18px;
+    }
+    .opt-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: var(--opt-size);
+      text-align: var(--opt-align);
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
     .opt.right { border-color: #22c55e; background: var(--ok-bg); }
     .opt.wrong { border-color: #ef4444; background: var(--bad-bg); }
-    .explain { margin-top: 10px; padding: 10px 12px; border-radius: 8px; border-left: 4px solid var(--primary); background: #f8fafc; font-size: 0.92rem; }
+    .explain { margin-top: 12px; padding: 10px 12px; border-radius: 8px; border-left: 4px solid var(--primary); background: #f8fafc; font-size: 0.92rem; text-align: left; }
     .explain.good { background: var(--ok-bg); border-left-color: var(--ok); }
     .explain.bad { background: var(--bad-bg); border-left-color: var(--bad); }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .style-grid label { font-size: 0.82rem; color: var(--muted); display: grid; gap: 4px; }
+
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal { width: 100%; max-width: 440px; background: #fff; border-radius: 14px; padding: 20px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
@@ -80,7 +143,7 @@
         <div class="row" style="margin-bottom:8px;">
           <strong>Bảng quản trị đề &amp; thống kê</strong>
           <div class="gap">
-            <button id="tabEdit" class="active" onclick="switchAdminTab('edit')">Soạn đề &amp; Tải file</button>
+            <button id="tabEdit" class="active" onclick="switchAdminTab('edit')">Soạn đề &amp; Định dạng</button>
             <button id="tabStats" onclick="switchAdminTab('stats')">Thống kê học sinh</button>
             <button onclick="lockAdmin()">Khóa</button>
           </div>
@@ -96,6 +159,55 @@
             <input id="newPinInput" type="password" placeholder="Mật khẩu quản trị mới..." style="width:200px;" />
             <button onclick="changeAdminPin()">Đổi mật khẩu</button>
           </div>
+
+          <div class="style-grid">
+            <label>Căn lề câu hỏi
+              <select id="stQAlign" onchange="updateStyle('qAlign', this.value)">
+                <option value="left">Trái</option>
+                <option value="center">Giữa</option>
+                <option value="justify">Đều hai bên</option>
+              </select>
+            </label>
+            <label>Căn lề phương án
+              <select id="stOptAlign" onchange="updateStyle('optAlign', this.value)">
+                <option value="left">Trái</option>
+                <option value="center">Giữa</option>
+                <option value="justify">Đều hai bên</option>
+              </select>
+            </label>
+            <label>Cỡ chữ câu hỏi (px)
+              <input id="stQSize" type="number" min="14" max="30" onchange="updateStyle('qSize', Number(this.value) || 18)" />
+            </label>
+            <label>Cỡ chữ phương án (px)
+              <input id="stOptSize" type="number" min="13" max="26" onchange="updateStyle('optSize', Number(this.value) || 16)" />
+            </label>
+            <label>Bố cục phương án
+              <select id="stCols" onchange="updateStyle('cols', Number(this.value) || 1)">
+                <option value="1">1 cột dọc</option>
+                <option value="2">2 cột lưới</option>
+              </select>
+            </label>
+            <label>Kiểu nhãn PA
+              <select id="stLabel" onchange="updateStyle('labelStyle', this.value)">
+                <option value="ABC">A. B. C. D.</option>
+                <option value="abc">a) b) c) d)</option>
+                <option value="num">1. 2. 3. 4.</option>
+              </select>
+            </label>
+            <label>Phông chữ
+              <select id="stFont" onchange="updateStyle('font', this.value)">
+                <option value="sans">Hiện đại (Sans)</option>
+                <option value="serif">Có chân (Serif)</option>
+              </select>
+            </label>
+            <label>Độ đậm câu hỏi
+              <select id="stQBold" onchange="updateStyle('qBold', this.value === '1')">
+                <option value="1">Đậm</option>
+                <option value="0">Thường</option>
+              </select>
+            </label>
+          </div>
+
           <div class="gap" style="margin-bottom:8px;">
             <label class="btn">Tải file đề cương (.json / .txt / .md) <input type="file" accept=".json,.txt,.md" hidden onchange="uploadExamFile(event)" /></label>
             <button onclick="createNewExamFromBlank()">Tạo đề mới + Link riêng</button>
@@ -155,6 +267,17 @@
     const DB_URL_KEY = "quiz_multi_db_url_v2";
     const NAME_KEY = "quiz_multi_student_name_v2";
 
+    const DEFAULT_STYLE = {
+      qAlign: "left",
+      optAlign: "left",
+      qSize: 18,
+      optSize: 16,
+      cols: 1,
+      labelStyle: "ABC",
+      font: "sans",
+      qBold: true
+    };
+
     const params = new URLSearchParams(location.search);
     let examId = params.get("exam") || "de-cuong-su-hk1";
 
@@ -166,6 +289,7 @@
     let examData = {
       title: "Đề cương Lịch sử HK1",
       pinHash: "",
+      style: { ...DEFAULT_STYLE },
       questions: [
         { id: 1, q: "Quốc gia nào tham gia sáng lập ASEAN?", options: ["Thái Lan", "Ấn Độ", "Trung Quốc", "Việt Nam"], answer: 0, explain: "5 nước sáng lập ASEAN gồm Thái Lan, Indonesia, Malaysia, Philippines và Singapore." },
         { id: 2, q: "Nội dung nào không phải là ý nghĩa của phong trào Đồng khởi (1959-1960)?", options: ["Lung lay tận gốc chính quyền Ngô Đình Diệm", "Đánh bại chiến tranh cục bộ của Mỹ", "Bước phát triển mới của cách mạng miền Nam", "Chuyển sang thế tiến công"], answer: 1, explain: "Chiến tranh cục bộ là giai đoạn 1965-1968." }
@@ -181,7 +305,42 @@
     let revealed = {};
     let submitted = false;
     let attemptsCache = {};
-    let pollTimer = null;
+
+    function applyStyle() {
+      const st = { ...DEFAULT_STYLE, ...(examData.style || {}) };
+      const root = document.documentElement.style;
+      root.setProperty("--q-align", st.qAlign);
+      root.setProperty("--opt-align", st.optAlign);
+      root.setProperty("--q-size", `${st.qSize}px`);
+      root.setProperty("--opt-size", `${st.optSize}px`);
+      root.setProperty("--q-weight", st.qBold ? "600" : "400");
+      root.setProperty("--font-family", st.font === "serif" ? "Georgia, 'Times New Roman', serif" : "system-ui, -apple-system, Segoe UI, Roboto, sans-serif");
+
+      if (isAdmin) {
+        document.getElementById("stQAlign").value = st.qAlign;
+        document.getElementById("stOptAlign").value = st.optAlign;
+        document.getElementById("stQSize").value = st.qSize;
+        document.getElementById("stOptSize").value = st.optSize;
+        document.getElementById("stCols").value = String(st.cols);
+        document.getElementById("stLabel").value = st.labelStyle;
+        document.getElementById("stFont").value = st.font;
+        document.getElementById("stQBold").value = st.qBold ? "1" : "0";
+      }
+    }
+
+    function formatLabel(oPos, style) {
+      if (style === "abc") return `${"abcdef"[oPos] || oPos + 1})`;
+      if (style === "num") return `${oPos + 1}.`;
+      return `${"ABCDEF"[oPos] || oPos + 1}.`;
+    }
+
+    async function updateStyle(key, val) {
+      if (!isAdmin) return;
+      examData.style = { ...DEFAULT_STYLE, ...(examData.style || {}), [key]: val };
+      applyStyle();
+      renderQuiz();
+      await syncExam();
+    }
 
     async function sha256(text) {
       try {
@@ -218,14 +377,16 @@
         attemptsCache = remoteAtt || {};
 
         if (remoteExam && Array.isArray(remoteExam.questions) && remoteExam.questions.length) {
-          const changed = JSON.stringify(remoteExam.questions) !== JSON.stringify(examData.questions) || remoteExam.title !== examData.title;
-          examData = remoteExam;
+          const changed = JSON.stringify(remoteExam.questions) !== JSON.stringify(examData.questions)
+            || remoteExam.title !== examData.title
+            || JSON.stringify(remoteExam.style || {}) !== JSON.stringify(examData.style || {});
+          examData = { ...remoteExam, style: { ...DEFAULT_STYLE, ...(remoteExam.style || {}) } };
           if (!examData.pinHash) {
             examData.pinHash = await sha256(DEFAULT_PIN);
             await fetch(restUrl(`exams/${examId}/pinHash`), { method: "PUT", body: JSON.stringify(examData.pinHash) });
           }
-          if (changed || !session.length) buildSession();
-          renderAll();
+          if (!session.length || JSON.stringify(remoteExam.questions) !== JSON.stringify(examData.questions)) buildSession();
+          if (changed) renderAll();
         } else {
           examData.pinHash = await sha256(DEFAULT_PIN);
           await fetch(restUrl(`exams/${examId}`), { method: "PUT", body: JSON.stringify(examData) });
@@ -299,6 +460,7 @@
       document.getElementById("adminPanel").classList.remove("hidden");
       document.getElementById("btnAdmin").classList.add("active");
       document.getElementById("btnAdmin").textContent = "Đang quản trị";
+      applyStyle();
       renderEditor();
     }
     function lockAdmin() {
@@ -408,7 +570,7 @@
       }
       if (!parsed.length) return alert("Không đọc được câu hỏi.");
       examId = "de-" + Date.now().toString(36);
-      examData = { title, pinHash: examData.pinHash, questions: parsed };
+      examData = { title, pinHash: examData.pinHash, style: { ...DEFAULT_STYLE }, questions: parsed };
       const u = new URL(location.href);
       u.searchParams.set("exam", examId);
       history.replaceState(null, "", u.toString());
@@ -420,7 +582,7 @@
     async function createNewExamFromBlank() {
       if (!isAdmin) return;
       examId = "de-" + Date.now().toString(36);
-      examData = { title: "Đề cương mới", pinHash: examData.pinHash, questions: [{ id: 1, q: "Câu 1...", options: ["A", "B", "C", "D"], answer: 0, explain: "" }] };
+      examData = { title: "Đề cương mới", pinHash: examData.pinHash, style: { ...DEFAULT_STYLE }, questions: [{ id: 1, q: "Câu 1...", options: ["A", "B", "C", "D"], answer: 0, explain: "" }] };
       const u = new URL(location.href);
       u.searchParams.set("exam", examId);
       history.replaceState(null, "", u.toString());
@@ -429,7 +591,7 @@
     }
 
     function exportExamJSON() {
-      const blob = new Blob([JSON.stringify({ title: examData.title, questions: examData.questions }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ title: examData.title, style: examData.style, questions: examData.questions }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `${examId}.json`;
@@ -550,6 +712,7 @@
     }
 
     function renderQuiz() {
+      const st = { ...DEFAULT_STYLE, ...(examData.style || {}) };
       const entries = mode === "step" ? [session[currentIdx]].filter(Boolean) : session;
       document.getElementById("quizArea").innerHTML = entries.map((entry, i) => {
         const q = examData.questions.find(x => x.id === entry.id);
@@ -558,15 +721,17 @@
         const picked = answers[q.id];
         return `
           <div class="card">
-            <div style="font-weight:600;margin-bottom:10px;">${mode === "step" ? currentIdx + 1 : i + 1}. ${esc(q.q)}</div>
-            ${entry.optOrder.map((origIdx, oPos) => {
-              let cls = "opt";
-              if (showAns) {
-                if (origIdx === q.answer) cls += " right";
-                else if (picked === origIdx) cls += " wrong";
-              }
-              return `<label class="${cls}"><input type="radio" name="q_${q.id}" ${picked === origIdx ? "checked" : ""} onchange="selectOption(${q.id},${origIdx})" /><span><strong>${"ABCDEF"[oPos] || oPos + 1}.</strong> ${esc(q.options[origIdx])}</span></label>`;
-            }).join("")}
+            <div class="q-text">${mode === "step" ? currentIdx + 1 : i + 1}. ${esc(q.q)}</div>
+            <div class="opts-wrap ${st.cols === 2 ? "cols-2" : ""}">
+              ${entry.optOrder.map((origIdx, oPos) => {
+                let cls = "opt";
+                if (showAns) {
+                  if (origIdx === q.answer) cls += " right";
+                  else if (picked === origIdx) cls += " wrong";
+                }
+                return `<label class="${cls}"><input type="radio" name="q_${q.id}" ${picked === origIdx ? "checked" : ""} onchange="selectOption(${q.id},${origIdx})" /><span class="opt-body"><strong>${formatLabel(oPos, st.labelStyle)}</strong> ${esc(q.options[origIdx])}</span></label>`;
+              }).join("")}
+            </div>
             ${showAns ? `<div class="explain ${picked === q.answer ? "good" : "bad"}"><strong>${picked === q.answer ? "Chính xác!" : "Chưa đúng."}</strong> Đáp án: ${esc(q.options[q.answer])}${q.explain ? `<br/>${esc(q.explain)}` : ""}</div>` : ""}
           </div>
         `;
@@ -590,6 +755,7 @@
       document.title = examData.title;
       document.getElementById("examTitle").textContent = examData.title;
       document.getElementById("examMeta").textContent = `Mã đề: ${examId} • ${examData.questions.length} câu`;
+      applyStyle();
       renderStudentBadge();
       renderQuiz();
       renderNav();
@@ -608,7 +774,7 @@
     renderAll();
     if (!studentName) openNameModal();
     pullCloudOnce();
-    pollTimer = setInterval(pullCloudOnce, 5000);
+    setInterval(pullCloudOnce, 5000);
   </script>
 </body>
 </html>
